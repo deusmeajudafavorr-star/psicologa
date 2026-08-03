@@ -110,9 +110,9 @@ export default function Navbar({ onOpenBookingModal }: NavbarProps) {
             <button
               onClick={onOpenBookingModal}
               id="navbar-cta-button"
-              className="bg-[#C5A059] hover:bg-[#B89354] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2"
+              className="bg-gradient-to-r from-[#D4B26F] via-[#C5A059] to-[#A37B30] hover:from-[#E3C27E] hover:via-[#D4AF37] hover:to-[#B88A36] text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_4px_15px_rgba(197,160,89,0.3)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.6),0_6px_20px_rgba(212,175,55,0.45)] border border-[#F3E5AB]/30 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2"
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4 text-white/95" />
               <span>Agendar</span>
             </button>
           </div>

@@ -99,10 +99,10 @@ export default function Hero({ onOpenBookingModal, onExploreClick }: HeroProps) 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium tracking-wide text-[#E8E3D9] mb-4 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-xl border border-[#C5A059]/40 text-xs sm:text-sm font-medium text-[#E8E3D9] mb-4 shadow-xl shadow-black/20"
         >
-          <span className="text-[#C5A059]">✦</span>
-          <span>Psicologia Clínica • Atendimento Humanizado</span>
+          <span className="text-[#D4AF37] animate-pulse">✦</span>
+          <span className="tracking-wider uppercase text-[11px] sm:text-xs font-semibold text-[#F3E5AB]">Psicologia Clínica • Atendimento Humanizado</span>
         </motion.div>
 
         {/* Action Buttons */}
@@ -115,10 +115,12 @@ export default function Hero({ onOpenBookingModal, onExploreClick }: HeroProps) 
           <button
             onClick={onOpenBookingModal}
             id="hero-primary-cta"
-            className="w-full sm:w-auto bg-[#C5A059] hover:bg-[#B89354] text-white font-medium px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3 group text-base"
+            className="relative group overflow-hidden w-full sm:w-auto bg-gradient-to-r from-[#D4B26F] via-[#C5A059] to-[#A37B30] hover:from-[#E3C27E] hover:via-[#D4AF37] hover:to-[#B88A36] text-white font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_8px_25px_rgba(197,160,89,0.35)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.6),0_12px_35px_rgba(212,175,55,0.5)] border border-[#F3E5AB]/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3 tracking-wide"
           >
-            <Calendar className="w-5 h-5 text-white/90 group-hover:scale-110 transition-transform" />
-            <span>Agendar Consulta</span>
+            {/* Glossy overlay sheen animation */}
+            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+            <Calendar className="w-5 h-5 text-white/95 group-hover:scale-110 transition-transform duration-300 relative z-10" />
+            <span className="relative z-10 font-medium">Agendar Consulta</span>
           </button>
 
           <a
@@ -128,9 +130,9 @@ export default function Hero({ onOpenBookingModal, onExploreClick }: HeroProps) 
               handleScrollToNext();
             }}
             id="hero-secondary-cta"
-            className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-medium px-8 py-3.5 rounded-full transition-all duration-300 flex items-center justify-center gap-3 text-base"
+            className="group w-full sm:w-auto bg-black/35 hover:bg-black/50 backdrop-blur-xl text-white border border-white/25 hover:border-[#C5A059]/70 font-medium text-sm sm:text-base px-8 py-3.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_8px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_25px_rgba(197,160,89,0.2)] transition-all duration-300 flex items-center justify-center gap-3 tracking-wide transform hover:-translate-y-0.5 active:translate-y-0"
           >
-            <User className="w-5 h-5 text-[#E8E3D9]" />
+            <User className="w-5 h-5 text-[#E8E3D9] group-hover:text-[#F3E5AB] transition-colors" />
             <span>Conhecer a Psicóloga</span>
           </a>
         </motion.div>
@@ -152,7 +154,6 @@ export default function Hero({ onOpenBookingModal, onExploreClick }: HeroProps) 
           className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 pt-4 border-t border-white/15 w-full max-w-3xl"
         >
           {indicators.map((item, index) => {
-            const Icon = item.icon;
             return (
               <motion.div
                 key={index}
@@ -161,10 +162,10 @@ export default function Hero({ onOpenBookingModal, onExploreClick }: HeroProps) 
                   visible: { opacity: 1, y: 0 },
                 }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}
-                className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white/90 bg-white/5 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/10"
+                className="flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white/90 bg-black/40 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/15 hover:border-[#C5A059]/50 transition-colors shadow-sm"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <span className="whitespace-nowrap">{item.label}</span>
+                <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <span className="whitespace-nowrap tracking-wide text-[#E8E3D9]">{item.label}</span>
               </motion.div>
             );
           })}
