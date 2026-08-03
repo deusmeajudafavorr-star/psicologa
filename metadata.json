@@ -1,0 +1,6 @@
+{
+  "name": "Dra. Helena Vance - Psicologia Clínica",
+  "description": "Site premium para consulta de psicologia clínica, atendimento humanizado online e presencial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
